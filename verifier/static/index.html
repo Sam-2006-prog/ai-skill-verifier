@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101b2d">
+<meta name="description" content="Turn your resume and GitHub projects into a clear, evidence-backed skill profile and career plan.">
+<title>Skillmark — Make your skills count</title>
+<style>
+  :root{color-scheme:light;--bg:#f5f7f8;--surface:#fff;--ink:#172333;--muted:#718096;--line:#e7ebee;--navy:#101b2d;--green:#b9ef74;--green-dark:#315b20;--blue:#4167e8;--shadow:0 16px 48px rgba(25,42,60,.08)}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:15px;line-height:1.55}
+  a{color:inherit;text-decoration:none}
+  button,input,select,textarea{font:inherit}
+  button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(65,103,232,.35);outline-offset:2px}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 30px}
+  .topbar{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.1);color:#fff}
+  .brand{display:inline-flex;align-items:center;gap:10px;font-size:19px;font-weight:750;letter-spacing:-.7px}
+  .brand-mark{width:31px;height:31px;display:grid;place-items:center;border-radius:10px;background:var(--green);color:var(--navy);font-size:18px;font-weight:900}
+  .topbar nav{display:flex;align-items:center;gap:30px;color:#c1cbd4;font-size:13px}
+  .topbar nav a:hover{color:#fff}
+  .topbar .nav-cta{padding:9px 15px;border:1px solid rgba(255,255,255,.23);border-radius:8px;color:#fff}
+  .hero{background:var(--navy);color:#fff;overflow:hidden}
+  .hero-inner{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;min-height:388px;padding-top:42px;padding-bottom:48px}
+  .hero-inner:after{content:"";position:absolute;width:420px;height:420px;right:4%;top:12px;border:1px solid rgba(185,239,116,.15);border-radius:50%;box-shadow:0 0 0 40px rgba(185,239,116,.025),0 0 0 80px rgba(185,239,116,.025);pointer-events:none}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--green);font-size:11px;font-weight:750;letter-spacing:1.5px;text-transform:uppercase}
+  .eyebrow:before{content:"";width:18px;height:2px;background:var(--green)}
+  .hero h1{max-width:550px;margin:17px 0 14px;font-size:clamp(36px,5vw,57px);line-height:1.06;letter-spacing:-2.7px}
+  .hero h1 span{color:var(--green)}
+  .hero-copy{max-width:510px;margin:0;color:#b9c4d0;font-size:16px;line-height:1.75}
+  .hero-notes{display:flex;flex-wrap:wrap;gap:9px;margin-top:25px}
+  .hero-notes span{padding:7px 11px;border:1px solid rgba(255,255,255,.13);border-radius:99px;color:#d3dbe3;font-size:11px}
+  .preview{position:relative;z-index:1;justify-self:end;width:min(100%,390px);padding:19px;border:1px solid rgba(255,255,255,.14);border-radius:16px;background:rgba(255,255,255,.065);box-shadow:0 24px 70px rgba(0,0,0,.2);transform:rotate(1deg)}
+  .preview-head{display:flex;justify-content:space-between;align-items:center;color:#e8edf2;font-size:12px}
+  .live-dot{display:inline-flex;align-items:center;gap:6px;color:#b9ef74;font-size:10px}
+  .live-dot:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green)}
+  .preview-score{display:flex;align-items:baseline;gap:8px;margin:23px 0 8px}
+  .preview-score strong{font-size:45px;line-height:1;letter-spacing:-2px}
+  .preview-score span{color:#b9c4d0;font-size:12px}
+  .preview-bar{height:6px;border-radius:10px;background:rgba(255,255,255,.12);overflow:hidden}
+  .preview-bar span{display:block;width:76%;height:100%;border-radius:10px;background:var(--green)}
+  .preview-skills{display:grid;gap:12px;margin-top:23px}
+  .preview-skill{display:grid;grid-template-columns:1fr auto;gap:6px 10px;color:#e4e9ef;font-size:11px}
+  .preview-skill b{font-weight:550}
+  .preview-skill em{color:var(--green);font-style:normal;font-size:10px}
+  .preview-skill i{grid-column:1/-1;display:block;height:4px;border-radius:8px;background:rgba(255,255,255,.11);overflow:hidden}
+  .preview-skill i:after{content:"";display:block;width:var(--progress);height:100%;border-radius:8px;background:#a6c2ff}
+  main.wrap{padding-top:38px;padding-bottom:56px}
+  .section-heading{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:0 0 17px}
+  .section-kicker{margin:0 0 4px;color:#718096;font-size:10px;font-weight:750;letter-spacing:1.3px;text-transform:uppercase}
+  .section-heading h2{margin:0;font-size:22px;letter-spacing:-.7px}
+  .secure-note{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:11px}
+  .secure-note:before{content:"✓";display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#e8f4dc;color:#416525;font-weight:800}
+  .card{margin-bottom:17px;padding:24px;border:1px solid var(--line);border-radius:13px;background:var(--surface);box-shadow:0 3px 14px rgba(27,42,57,.035)}
+  .form-card{padding:26px}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 22px}
+  .field label{display:block;margin:0 0 7px;font-size:12px;font-weight:700}
+  .field-hint{margin:5px 0 0;color:var(--muted);font-size:11px}
+  input,select,textarea{width:100%;padding:11px 12px;border:1px solid #dfe5e9;border-radius:8px;background:#fff;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+  input:hover,select:hover,textarea:hover{border-color:#b9c5cf}
+  input:focus,select:focus,textarea:focus{border-color:var(--blue);outline:0;box-shadow:0 0 0 3px rgba(65,103,232,.1)}
+  .resume-input{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;clip-path:inset(50%);border:0}
+  .resume-control{display:flex;align-items:center;gap:12px;min-height:44px}
+  .resume-button{flex-shrink:0;padding:10px 13px;border:1px solid #dfe5e9;border-radius:8px;background:#fff;color:var(--ink);font-size:12px;font-weight:700;cursor:pointer;transition:border-color .15s,background .15s}
+  .resume-button:hover{border-color:#b9c5cf;background:#f8fafb}
+  .resume-input:focus-visible+.resume-control .resume-button{outline:3px solid rgba(65,103,232,.35);outline-offset:2px}
+  .resume-name{overflow:hidden;color:var(--muted);font-size:12px;text-overflow:ellipsis;white-space:nowrap}
+  .form-footer{display:flex;align-items:center;gap:18px;margin-top:22px;padding-top:19px;border-top:1px solid var(--line)}
+  .primary{display:inline-flex;justify-content:center;align-items:center;gap:9px;width:auto;min-width:196px;margin:0;padding:12px 17px;border:0;border-radius:8px;background:var(--navy);color:#fff;font-size:13px;font-weight:700;cursor:pointer;transition:background .15s,transform .15s}
+  .primary:hover{background:#243955;transform:translateY(-1px)}
+  .primary:disabled{opacity:.62;cursor:wait;transform:none}
+  .primary:after{content:"→";color:var(--green);font-size:17px;line-height:12px}
+  .form-note{color:var(--muted);font-size:11px}
+  .err{margin-top:12px;color:#b42318;font-size:13px}
+  .status{display:flex;align-items:center;gap:9px;margin:12px 0 0;color:#405065;font-size:12px}
+  .status[hidden]{display:none}
+  .status:before{content:"";width:13px;height:13px;border:2px solid #dfe5e9;border-top-color:var(--blue);border-radius:50%;animation:spin .8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .evidence-note{margin:0 0 17px;padding:12px 14px;border:1px solid #dce5f7;border-radius:9px;background:#f4f7ff;color:#42516a;font-size:12px}
+  .report-actions{display:flex;align-items:center;gap:10px}
+  .history-list{display:grid;gap:10px;padding:0;list-style:none}
+  .history-list li{display:grid;grid-template-columns:minmax(120px,1fr) minmax(100px,2fr) 42px;gap:10px;align-items:center;color:#536173;font-size:12px}
+  .history-list progress{width:100%;height:9px;accent-color:var(--blue)}
+  .history-empty{padding:12px;border-radius:8px;background:#f3f6f7;color:#536173;font-size:12px}
+  .secondary{width:auto;margin:0;padding:9px 13px;border:1px solid #dfe5e9;border-radius:7px;background:#fff;color:var(--ink);font-size:12px;font-weight:650;cursor:pointer}
+  .secondary:hover{background:#f8fafb}
+  .score-card .bar>div{width:0}
+  .results-heading{margin-top:39px}
+  .results-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:17px}
+  .score-card{position:relative;overflow:hidden;background:var(--navy);color:#fff}
+  .score-card:after{content:"";position:absolute;right:-58px;top:-85px;width:210px;height:210px;border:1px solid rgba(185,239,116,.17);border-radius:50%;box-shadow:0 0 0 26px rgba(185,239,116,.035),0 0 0 52px rgba(185,239,116,.025)}
+  .score-card .muted{color:#b9c4d0}
+  .score-card .score{margin:9px 0 3px;color:var(--green);font-size:58px;font-weight:750;letter-spacing:-3px;line-height:1.1}
+  .score-card .bar{height:7px;margin:13px 0;background:rgba(255,255,255,.14)}
+  .score-card .bar>div{background:var(--green)}
+  .score-card #chips{margin-top:17px!important}
+  .score-card .chip{background:rgba(255,255,255,.1);color:#e1e8ed}
+  .score-card .gain{background:rgba(185,239,116,.16);color:var(--green)}
+  .card h3{margin:0 0 16px;font-size:16px;letter-spacing:-.3px}
+  .muted{color:var(--muted);font-size:12px}
+  .bar{height:8px;margin:5px 0;border-radius:10px;background:#edf0f2;overflow:hidden}
+  .bar>div{height:100%;border-radius:10px;background:var(--blue);transition:width .5s ease}
+  .tag{display:inline-block;margin:2px 4px 2px 0;padding:4px 9px;border-radius:99px;font-size:10px;font-weight:650}
+  .Demonstrated{background:#e5f5e9;color:#256338}.Claimed{background:#fff3dc;color:#85580b}.Missing{background:#ffebe8;color:#a33b2c}
+  .chip{background:#eef1f3;color:#44505c}.gain{background:#edf4e5;color:#45622c}
+  .table-wrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:12px}
+  th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:#687789;font-size:10px;font-weight:750;letter-spacing:.5px;text-transform:uppercase}
+  td{color:#344256}
+  details summary{color:var(--blue);cursor:pointer}
+  details div{margin-top:4px;color:var(--muted);font-size:11px}
+  .proj{margin-bottom:11px;padding:15px;border:1px solid var(--line);border-radius:9px;background:#fff}
+  .proj ol{margin:7px 0;padding-left:19px}
+  .proj li{padding:2px 0;color:#536173;font-size:12px}
+  .bullet{padding:10px;border-radius:7px;background:#f3f6f7;color:#536173;font-size:11px;font-style:italic}
+  .plan-summary{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 17px}
+  .plan-summary span{padding:6px 10px;border-radius:7px;background:#eef2f4;color:#405065;font-size:11px;font-weight:650}
+  .plan-focus{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 17px}
+  .phase-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .phase-label{display:block;margin-bottom:4px;color:#718096;font-size:9px;font-weight:750;letter-spacing:1px;text-transform:uppercase}
+  .phase-time{flex-shrink:0;color:var(--muted);font-size:11px}
+  .plan-empty{padding:12px;border-radius:8px;background:#f3f6f7;color:#536173;font-size:12px}
+  .fit{display:grid;grid-template-columns:minmax(110px,150px) 1fr 38px;gap:10px;align-items:center;margin:10px 0;font-size:12px}
+  .fit .bar{margin:0}
+  .chat{max-height:240px;overflow-y:auto;font-size:13px}
+  .chat p{margin:7px 0;padding:9px 11px;border-radius:8px;background:#f4f6f7}
+  #out{scroll-margin-top:22px}
+  #msg{min-width:0}
+  .chat-row{display:flex;gap:9px;margin-top:12px}
+  .small{width:auto;margin:0;padding:9px 15px;border:0;border-radius:7px;background:var(--navy);color:#fff;font-size:12px;font-weight:650;cursor:pointer}
+  .small:hover{background:#243955}
+  footer{padding:19px 0;border-top:1px solid var(--line);color:var(--muted);font-size:11px}
+  .footer-inner{display:flex;justify-content:space-between;gap:20px}
+  @media(max-width:760px){.wrap{padding-right:20px;padding-left:20px}.hero-inner{grid-template-columns:1fr;gap:28px;padding-top:42px;padding-bottom:36px}.hero-inner:after{right:-170px;top:80px}.preview{justify-self:start;width:min(100%,460px)}.hero h1{font-size:45px}.results-grid{grid-template-columns:1fr}.topbar nav{gap:16px}}
+  @media(max-width:540px){.wrap{padding-right:16px;padding-left:16px}.topbar{height:65px}.topbar nav a:not(.nav-cta){display:none}.brand{font-size:17px}.hero h1{font-size:39px;letter-spacing:-1.9px}.hero-copy{font-size:14px}.hero-inner{min-height:0}.preview{padding:16px}.section-heading{align-items:flex-start;flex-direction:column;gap:8px}.form-card,.card{padding:18px}.form-grid{grid-template-columns:1fr;gap:14px}.form-footer{align-items:flex-start;flex-direction:column;gap:11px}.primary{width:100%}.fit{grid-template-columns:102px 1fr 34px;gap:7px;font-size:11px}.footer-inner{flex-direction:column;gap:5px}}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+  @media print{body{background:#fff;font-size:11pt}.hero,footer,.form-card,.report-actions,.chat-row,.interview-action{display:none!important}.wrap{max-width:none;padding:0}main.wrap{padding:0}.card{break-inside:avoid;box-shadow:none}.results-heading{margin-top:0}.results-grid{grid-template-columns:1fr 1fr}.evidence-note{background:#fff}#out{display:block!important}}
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Skillmark home"><span class="brand-mark">s.</span> skillmark</a>
+      <nav aria-label="Main navigation">
+        <a href="#how-it-works">How it works</a>
+        <a href="#analyzer">Your analysis</a>
+        <a class="nav-cta" href="#analyzer">Get started <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow">Career clarity, backed by proof</div>
+        <h1>Make your skills <span>count.</span></h1>
+        <p class="hero-copy">A clearer picture of what you know, what employers need, and what to build next. Grounded in your resume and the work you’ve actually shipped.</p>
+        <div class="hero-notes"><span>Evidence from your GitHub</span><span>Personalized project roadmap</span><span>Built for your next role</span></div>
+      </div>
+      <aside class="preview" aria-label="Example skill report">
+        <div class="preview-head"><strong>Illustrative skill snapshot</strong><span class="live-dot">Example only</span></div>
+        <div class="preview-score"><strong>76%</strong><span>role readiness</span></div>
+        <div class="preview-bar"><span></span></div>
+        <div class="preview-skills">
+          <div class="preview-skill"><b>Python</b><em>✓ Evidence found</em><i style="--progress:88%"></i></div>
+          <div class="preview-skill"><b>REST APIs</b><em>✓ Evidence found</em><i style="--progress:72%"></i></div>
+          <div class="preview-skill"><b>Cloud</b><em>↗ Room to grow</em><i style="--progress:38%"></i></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<main class="wrap" id="analyzer">
+  <div class="section-heading" id="how-it-works">
+    <div><p class="section-kicker">Your next step starts here</p><h2>Build your skill report</h2></div>
+    <div class="secure-note">Resume file is processed, not stored</div>
+  </div>
+  <form class="card form-card" id="analysis-form" aria-label="Skill analysis form" onsubmit="event.preventDefault(); analyze();">
+    <p class="evidence-note">Reports are estimates, not formal skill credentials. The app checks resume text and public GitHub repository signals; its scoring rules and optional AI can be incomplete. Reports are stored in the local app database for progress history. Your name and GitHub username are remembered in this browser. When Gemini is configured, extracted resume text and report/evidence context are sent to Gemini for optional AI features.</p>
+    <div class="form-grid">
+      <div class="field"><label for="user">Your name</label><input id="user" autocomplete="name" maxlength="80" required placeholder="e.g. Priya Sharma"><p class="field-hint">Used to associate your reports in this app’s local history.</p></div>
+      <div class="field"><label for="gh">GitHub username</label><input id="gh" autocomplete="username" maxlength="39" required pattern="[A-Za-z0-9\-]+" placeholder="e.g. octocat"><p class="field-hint">Only public repositories are checked.</p></div>
+      <div class="field"><label for="role">Role you’re aiming for</label><select id="role" required disabled><option value="">Loading roles…</option></select><p class="field-hint">Compare your skills against the requirements for this role.</p></div>
+      <div class="field"><label for="file">Your resume <span class="muted">(PDF or DOCX)</span></label><input id="file" class="resume-input" type="file" accept=".pdf,.docx" required aria-label="Choose a PDF or DOCX resume" aria-describedby="file-hint resume-name"><div class="resume-control"><button class="resume-button" type="button" onclick="$('file').click()">↑ Choose resume</button><span id="resume-name" class="resume-name" aria-live="polite">No resume selected</span></div><p id="file-hint" class="field-hint">Select a recent resume to compare your claimed skills with your work.</p></div>
+    </div>
+    <div class="form-footer">
+      <button id="go" class="primary" type="submit">Create my skill report</button>
+      <span class="form-note">PDF or DOCX · Maximum 5 MB · No account required</span>
+    </div>
+    <p id="loading" class="status" role="status" aria-live="polite" hidden></p>
+    <div id="err" class="err" role="alert" aria-live="polite"></div>
+  </form>
+
+  <div id="out" style="display:none" aria-labelledby="report-title">
+    <div class="section-heading results-heading"><div><p class="section-kicker">Your personalized results</p><h2 id="report-title" tabindex="-1">Your skill report</h2></div><div class="report-actions"><button class="secondary" type="button" onclick="window.print()">Print / Save PDF</button></div></div>
+    <p class="evidence-note" id="assessment-note">This report reflects signals found in the supplied resume and public repositories. “Evidence found” means a repository signal matched; it does not prove proficiency or replace a human review.</p>
+    <div class="results-grid">
+      <section class="card score-card" aria-label="Role readiness score">
+        <div class="muted" id="role-label"></div><div class="score" id="score"></div>
+        <div class="bar" role="progressbar" aria-label="Estimated role readiness" aria-valuemin="0" aria-valuemax="100" id="score-progress"><div id="fill"></div></div>
+        <div id="delta" class="muted"></div><div id="chips"></div><div id="gained"></div>
+      </section>
+      <section class="card"><h3>Role fit map</h3><div id="fit"></div><div id="unlock" style="margin-top:12px"></div></section>
+    </div>
+    <section class="card"><h3>Skill-by-skill evidence signals</h3><div class="table-wrap"><table id="skills"></table></div><div id="extra" class="muted" style="margin-top:8px"></div></section>
+    <section class="card"><h3>Your personalized improvement plan</h3><p class="muted">Start with the highest-priority gaps, then follow the project phases. The schedule assumes six focused hours per week; adjust it to fit your routine.</p><div id="plan-summary" class="plan-summary"></div><b class="muted">Skills to focus on first</b><div id="plan-focus" class="plan-focus"></div><div id="projects"></div></section>
+    <section class="card"><h3>Practice interview</h3><p class="muted">Practice prompts and feedback are coaching aids, not a formal assessment.</p><div id="interview"></div></section>
+    <section class="card"><h3>Progress over time</h3><ol id="history" class="history-list" aria-label="Readiness history"></ol><div class="muted">History is stored in this app’s local database and keyed by your name and selected role.</div></section>
+    <section class="card"><h3>Ask your career coach</h3><p class="muted">Optional Gemini-powered coaching. When enabled, your question and report context are sent to the configured AI provider.</p><div class="chat" id="chat" aria-live="polite"></div>
+      <div class="chat-row"><input id="msg" aria-label="Ask about your report" placeholder="e.g. What should I build first?"><button id="ask-button" class="small" onclick="ask()">Ask</button></div></section>
+  </div>
+</main>
+<footer><div class="wrap footer-inner"><span>skillmark · A clearer path to your next role.</span><span>Evidence over guesswork. Progress over perfection.</span></div></footer>
+
+<script>
+let report;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cls = s => s.split(' ')[0];
+const MAX_RESUME_BYTES = 5 * 1024 * 1024;
+const statusLabel = status => ({
+  Demonstrated: 'Evidence found',
+  'Claimed only': 'Resume claim',
+  Missing: 'No signal found'
+}[status] || status);
+const statusClass = status => ({
+  Demonstrated: 'Demonstrated',
+  'Claimed only': 'Claimed',
+  Missing: 'Missing'
+}[status] || 'chip');
+
+async function requestJSON(url, options) {
+  const res = await fetch(url, options);
+  let data;
+  try { data = await res.json(); }
+  catch { throw new Error(res.ok ? 'The server returned an unreadable response.' : `Request failed (${res.status}).`); }
+  if (!res.ok) throw new Error(data.detail || data.message || `Request failed (${res.status}).`);
+  return data;
+}
+
+requestJSON('/api/roles').then(roles => {
+  if (!Array.isArray(roles) || !roles.length) throw new Error('No role profiles are configured.');
+  $('role').innerHTML = roles.map(r => `<option value="${esc(r)}">${esc(r)}</option>`).join('');
+  $('role').disabled = false;
+  $('go').disabled = false;
+}).catch(error => {
+  $('role').innerHTML = '<option value="">Roles unavailable</option>';
+  $('err').textContent = `Could not load role profiles: ${error.message} Refresh the page or check that the app server is running.`;
+});
+$('user').value = localStorage.getItem('sg_user') || ''; $('gh').value = localStorage.getItem('sg_gh') || '';
+$('file').addEventListener('change', () => {
+  const file = $('file').files[0];
+  $('resume-name').textContent = file ? file.name : 'No resume selected';
+  $('err').textContent = file && file.size > MAX_RESUME_BYTES ? 'Resume is too large. Choose a file up to 5 MB.' : '';
+});
+
+async function analyze() {
+  $('err').textContent = '';
+  const user = $('user').value.trim(), gh = $('gh').value.trim(), file = $('file').files[0];
+  if (!user || !gh || !file || !$('role').value) {
+    $('err').textContent = 'Enter your name and GitHub username, choose a role, and select a resume.';
+    return;
+  }
+  if (user.length > 80 || !/^[A-Za-z0-9-]{1,39}$/.test(gh)) {
+    $('err').textContent = 'Enter a name of 80 characters or fewer and a valid GitHub username.';
+    return;
+  }
+  if (!/\.(pdf|docx)$/i.test(file.name)) {
+    $('err').textContent = 'Choose a PDF or DOCX resume.';
+    return;
+  }
+  if (file.size > MAX_RESUME_BYTES) {
+    $('err').textContent = 'Resume is too large. Choose a file up to 5 MB.';
+    return;
+  }
+  localStorage.setItem('sg_user', user); localStorage.setItem('sg_gh', gh);
+  const fd = new FormData();
+  fd.append('username', user); fd.append('github', gh); fd.append('role', $('role').value); fd.append('file', file);
+  $('go').disabled = true;
+  $('go').textContent = 'Analyzing…';
+  $('analysis-form').setAttribute('aria-busy', 'true');
+  $('loading').textContent = 'Reading resume and checking public repository signals. This can take up to a minute.';
+  $('loading').hidden = false;
+  try {
+    const data = await requestJSON('/api/analyze', { method: 'POST', body: fd });
+    report = data;
+    show(data);
+    try { await history(user, data.role); }
+    catch (error) {
+      $('history').innerHTML = `<li class="history-empty">Could not load progress history: ${esc(error.message)}</li>`;
+    }
+    $('out').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    $('report-title').focus({ preventScroll: true });
+  } catch (error) {
+    $('err').textContent = error.message || 'Analysis failed. Check your connection and try again.';
+  } finally {
+    $('analysis-form').removeAttribute('aria-busy');
+    $('loading').hidden = true;
+    $('go').disabled = !$('role').value;
+    $('go').textContent = 'Create my skill report';
+  }
+}
+
+function show(d) {
+  $('out').style.display = 'block';
+  $('assessment-note').textContent = d.assessment_note || 'This report reflects signals found in the supplied resume and public repositories. “Evidence found” means a repository signal matched; it does not prove proficiency or replace a human review.';
+  $('role-label').textContent = 'Estimated role readiness · ' + d.role;
+  $('score').textContent = d.score + '%';
+  $('fill').style.width = `${Math.max(0, Math.min(100, Number(d.score) || 0))}%`;
+  $('score-progress').setAttribute('aria-valuenow', String(d.score));
+  $('delta').textContent = d.previous_score != null ? `Previous: ${d.previous_score}%  (${d.score - d.previous_score >= 0 ? '+' : ''}${(d.score - d.previous_score).toFixed(1)})` : 'First report for this role.';
+  $('chips').innerHTML =
+    `<span class="tag chip">Resume parsing: ${d.ai.resume ? 'AI-assisted' : 'rule-based'}</span>` +
+    `<span class="tag chip">Repository review: ${d.ai.code_judge ? 'AI-assisted + rules' : 'rules only'}</span>` +
+    `<span class="tag chip">${d.repos.length} public repos checked</span>`;
+  $('gained').innerHTML = d.gained.length ? '<b>Newly demonstrated:</b> ' + d.gained.map(g => `<span class="tag gain">${esc(g)}</span>`).join('') : '';
+
+  $('skills').innerHTML = '<thead><tr><th scope="col">Skill</th><th scope="col">Role priority</th><th scope="col">Assessment signal</th><th scope="col">Evidence</th></tr></thead><tbody>' + d.rows.map(r => `
+    <tr><td>${esc(r.skill)}</td><td>${r.must ? 'Must' : 'Nice'} (${Math.round(r.demand * 100)}%)</td>
+    <td><span class="tag ${statusClass(r.status)}">${esc(statusLabel(r.status))}</span><div class="muted">Signal strength: ${Math.round(r.confidence * 100)}%</div></td>
+    <td>${r.evidence.length ? `<details><summary>${r.evidence.length} repository signal(s)</summary><div>${r.evidence.map(esc).join('<br>')}</div></details>`
+        : `<span class="muted">${r.claimed ? 'Listed on resume, no code evidence found' : 'Not on resume, none found'}</span>`}</td></tr>`).join('');
+  $('skills').innerHTML += '</tbody>';
+  $('extra').textContent = d.other_demonstrated.length ? 'Also demonstrated in your code: ' + d.other_demonstrated.join(', ') : '';
+
+  $('fit').innerHTML = d.fit_map.length ? d.fit_map.map(f => `<div class="fit"><span>${esc(f.role)}</span><div class="bar" role="progressbar" aria-label="${esc(f.role)} estimated fit" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${f.score}"><div style="width:${Math.max(0, Math.min(100, Number(f.score) || 0))}%"></div></div><b>${f.score}%</b></div>`).join('') : '<p class="plan-empty">No role fit data is available yet.</p>';
+  $('unlock').innerHTML = d.unlock.length ? '<b>Skills that unlock the most roles:</b><br>' +
+    d.unlock.map(u => `<span class="tag gain">${esc(u.skill)}</span><span class="muted">helps ${u.roles.length} role(s), up to +${u.gain} pts total</span><br>`).join('') : '';
+
+  const plan = d.learning_plan;
+  $('plan-summary').innerHTML = [
+    plan.estimated_weeks ? `About ${plan.estimated_weeks} week${plan.estimated_weeks === 1 ? '' : 's'}` : '',
+    `${plan.total_hours} project hours`,
+    `${plan.weekly_hours} hours per week`,
+    `${plan.phases.length} project${plan.phases.length === 1 ? '' : 's'}`
+  ].filter(Boolean).map(item => `<span>${esc(item)}</span>`).join('');
+  $('plan-focus').innerHTML = plan.focus_skills.length
+    ? plan.focus_skills.map(skill => `<span class="tag ${skill.status === 'Claimed only' ? 'Claimed' : 'Missing'}">${esc(skill.skill)} · ${skill.must ? 'core' : 'additional'}</span>`).join('')
+    : '<span class="muted">Your role skills are already demonstrated in your public repositories.</span>';
+  $('projects').innerHTML = plan.phases.length ? plan.phases.map((p, index) => `
+    <div class="proj"><div class="phase-head"><div><span class="phase-label">Phase ${index + 1}</span><b>${esc(p.title)}</b></div>
+    <span class="phase-time">Weeks ${p.starts_week}–${p.ends_week} · ~${p.hours} hours</span></div>
+    <div style="margin-top:7px">${p.closes.map(c => `<span class="tag gain">build ${esc(c)}</span>`).join('')}</div>
+    <p>${esc(p.description)}</p><b class="muted">Milestones</b><ol>${p.milestones.map(m => `<li>${esc(m)}</li>`).join('')}</ol>
+    <div class="muted">Learning resources: ${p.resources.map(esc).join(' · ')}</div>
+    <div class="bullet">Add to your portfolio after completion: ${esc(p.bullet)}</div></div>`).join('') : plan.focus_skills.length
+      ? '<p class="plan-empty">No catalog project directly covers these remaining gaps yet. Choose a small public project that demonstrates the focus skills above, then upload your resume and run the analysis again.</p>'
+      : '<p class="plan-empty">No role-specific skill gaps found. Keep your public repositories and resume up to date, then run another analysis as your experience grows.</p>';
+
+  const claimed = d.rows.filter(r => r.status === 'Claimed only');
+  $('interview').innerHTML = claimed.length ? claimed.map(r => `<div class="proj" id="iv-${cls(r.skill.replace(/\W/g,''))}">
+  <b>${esc(r.skill)}</b> <button class="small interview-action" onclick="getQ('${esc(r.skill)}', this)">Start practice question</button><div class="qbox"></div></div>`).join('')
+    : '<p class="muted">No resume-claimed skills need a practice prompt right now.</p>';
+}
+
+async function getQ(skill, btn) {
+  const box = btn.parentElement.querySelector('.qbox');
+  btn.disabled = true;
+  box.textContent = 'Loading practice question…';
+  try {
+    const q = await requestJSON('/api/interview/question?skill=' + encodeURIComponent(skill));
+    btn.hidden = true;
+    box.innerHTML = `<p>${esc(q.question)}</p><label class="muted" for="answer-${cls(skill.replace(/\W/g,''))}">Your answer</label><textarea id="answer-${cls(skill.replace(/\W/g,''))}" rows="4" maxlength="3000" placeholder="Type your answer..."></textarea><button class="small" type="button">Get practice feedback</button><div class="res" role="status" aria-live="polite"></div>`;
+    box.querySelector('button').onclick = async event => {
+      const answer = box.querySelector('textarea').value.trim();
+      const submit = event.currentTarget, result = box.querySelector('.res');
+      if (!answer) { result.textContent = 'Write an answer before requesting feedback.'; return; }
+      submit.disabled = true;
+      result.textContent = 'Reviewing your answer…';
+      try {
+        const g = await requestJSON('/api/interview/grade', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ skill, answer }) });
+        result.innerHTML = `<p><span class="tag ${g.score >= 60 ? 'Demonstrated' : 'Claimed'}">${esc(g.verdict)}</span> Practice score ${g.score}/100<br><span class="muted">${esc(g.feedback)}</span></p>`;
+      } catch (error) {
+        result.textContent = `Could not get feedback: ${error.message}`;
+      } finally { submit.disabled = false; }
+    };
+  } catch (error) {
+    box.textContent = `Could not load a practice question: ${error.message}`;
+    btn.disabled = false;
+  }
+}
+
+async function history(user, role) {
+  const entries = await requestJSON(`/api/history?username=${encodeURIComponent(user)}&role=${encodeURIComponent(role)}`);
+  $('history').innerHTML = entries.length ? entries.map(entry => {
+    const score = Math.max(0, Math.min(100, Number(entry.score) || 0));
+    return `<li><span>${esc(entry.date)}</span><progress value="${score}" max="100" aria-label="${score}% estimated readiness on ${esc(entry.date)}"></progress><b>${score}%</b></li>`;
+  }).join('') : '<li class="history-empty">No saved reports for this role yet. Create a report to start tracking progress.</li>';
+}
+
+async function ask() {
+  const m = $('msg').value.trim(); if (!m || !report) return;
+  $('msg').value = '';
+  $('chat').innerHTML += `<p><b>You:</b> ${esc(m)}</p><p class="muted" id="coach-status">Preparing a reply…</p>`;
+  $('ask-button').disabled = true;
+  try {
+    const r = await requestJSON('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: m, context: report }) });
+    $('coach-status').outerHTML = `<p><b>Coach:</b> ${esc(r.reply)}</p>`;
+  } catch (error) {
+    $('coach-status').textContent = `Could not get a reply: ${error.message}`;
+  } finally {
+    $('ask-button').disabled = false;
+    $('chat').scrollTop = $('chat').scrollHeight;
+  }
+}
+</script>
+</body>
+</html>
